@@ -1,6 +1,6 @@
 # Segmentacja i ocena wolumetryczna hipokampu z danych MRI
 
-Kod do pracy inżynierskiej: segmentacja głowy i trzonu hipokampa na obrazach
+Kod do pracy inżynierskiej: segmentacja części Anterior i Posterior hipokampu na obrazach
 MRI (3D U-Net i UNETR, PyTorch/MONAI) na zbiorze Medical Segmentation Decathlon
 (Task04_Hippocampus) oraz ocena objętości. Ewaluacja: współczynnik Dice'a,
 odległość Hausdorffa (HD, HD95) i błąd objętości.
