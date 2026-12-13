@@ -120,10 +120,13 @@ for row, (case, label) in enumerate(selected):
         ax.imshow(np.ma.masked_where(mask == 0, mask), cmap=cmap,
                   alpha=0.55, origin="lower", vmin=1, vmax=vmax)
         ax.axis("off")
-    axes[row, 0].set_title(f"{label}: {case}\nDice całość {dice_of[case]:.3f}",
-                           fontsize=9)
+    dice_txt = f"{dice_of[case]:.3f}".replace(".", ",")
+    title = f"{label}: {case}\nDice całość {dice_txt}"
     if row == 0:
-        axes[row, 1].set_title("model", fontsize=9)
+        title = "referencja\n" + title
+    axes[row, 0].set_title(title, fontsize=9)
+    if row == 0:
+        axes[row, 1].set_title("model\n \n ", fontsize=9)
         axes[row, 2].set_title(
             "błędy: czerwony - tło uznane za hipokamp,\n"
             "niebieski - hipokamp uznany za tło,\n"

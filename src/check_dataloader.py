@@ -74,13 +74,15 @@ for row, (group, f) in enumerate(chosen):
     cz = int(np.argwhere(m > 0)[:, 2].mean())
 
     axes[row, 0].imshow(x_raw[:, :, cz].T, cmap="gray", origin="lower")
+    names = {"float32_high": "float32, wysoka skala"}
     axes[row, 0].set_title(
-        f"{group} ({f['case']})\nprzed z-score, zakres "
-        f"{x_raw.min():.0f}-{x_raw.max():.0f}", fontsize=9)
+        f"{names.get(group, group)} ({f['case']})\nprzed z-score, zakres od "
+        f"{x_raw.min():.0f} do {x_raw.max():.0f}", fontsize=9)
 
     axes[row, 1].imshow(x[:, :, cz].T, cmap="gray", origin="lower")
     axes[row, 1].set_title(
-        f"po z-score, zakres {x.min():.1f}-{x.max():.1f}", fontsize=9)
+        f"po z-score, zakres od {x.min():.1f} do {x.max():.1f}".replace(".", ","),
+        fontsize=9)
 
     axes[row, 2].imshow(x[:, :, cz].T, cmap="gray", origin="lower")
     axes[row, 2].imshow(

@@ -3,6 +3,10 @@ import matplotlib
 import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+
+def pl(d):
+    return FuncFormatter(lambda x, pos: f"{x:.{d}f}".replace(".", ","))
 
 project_root = Path(__file__).resolve().parent.parent
 run = "baseline"
@@ -26,7 +30,8 @@ axes[1].set_xlabel("epoka")
 axes[1].set_ylabel("Dice (walidacja)")
 axes[1].set_title("Dice na zbiorze walidacyjnym")
 axes[1].legend()
-
+axes[1].yaxis.set_major_formatter(pl(2))
+axes[0].yaxis.set_major_formatter(pl(1))
 plt.tight_layout()
 out_file = project_root / "results" / f"{run}_curves.png"
 plt.savefig(out_file, dpi=150)

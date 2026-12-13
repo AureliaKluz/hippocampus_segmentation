@@ -9,6 +9,11 @@ from scipy.stats import pearsonr
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from matplotlib.ticker import FuncFormatter
+
+def pl(d):
+    return FuncFormatter(lambda x, pos: f"{x:.{d}f}".replace(".", ","))
+
 project_root = Path(__file__).resolve().parent.parent
 runs_dir = project_root / "results" / "runs"
 out_dir = project_root / "results" / "final"
@@ -127,6 +132,7 @@ axes[1].set_ylim(0.80, 0.90)
 for ax in axes:
     ax.set_xlabel("epoka")
 axes[1].legend(loc="lower right")
+axes[1].yaxis.set_major_formatter(pl(2))
 plt.tight_layout()
 plt.savefig(out_dir / "fig_learning_curves.png", dpi=200)
 plt.close()
@@ -140,7 +146,8 @@ axes[0].scatter(ref, pred, s=18)
 axes[0].plot(lim, lim, color="k", linewidth=1)
 axes[0].set_xlabel("Objętość referencyjna [mm³]")
 axes[0].set_ylabel("Objętość z modelu [mm³]")
-axes[0].set_title(f"Objętość całkowita, r = {pearsonr(ref, pred)[0]:.3f}")
+axes[0].set_title(
+    f"Objętość całkowita, r = {pearsonr(ref, pred)[0]:.3f}".replace(".", ","))
 mean_v, diff = (ref + pred) / 2, pred - ref
 bias, sd = diff.mean(), diff.std()
 axes[1].scatter(mean_v, diff, s=18)
@@ -166,6 +173,7 @@ ax.set_xticklabels([f"{group_names[g]}\n(n={len(d)})"
                     for g, d in zip(group_order, data)])
 ax.set_ylabel("Dice całości")
 ax.set_title("Zbiór testowy, 3D U-Net z augmentacjami")
+ax.yaxis.set_major_formatter(pl(2))
 plt.tight_layout()
 plt.savefig(out_dir / "fig_dice_by_group_test.png", dpi=200)
 plt.close()

@@ -76,16 +76,19 @@ cols = ["case", "vol_anterior_mm3", "vol_posterior_mm3",
         "vol_total_mm3", "ratio_ant_post"]
 print(df.loc[df["outlier"], cols].round(2) if df["outlier"].any() else "brak")
 
+from matplotlib.ticker import MaxNLocator
+
 fig, axes = plt.subplots(1, 3, figsize=(14, 4))
 for ax, col, title in zip(
     axes,
     ["vol_anterior_mm3", "vol_posterior_mm3", "vol_total_mm3"],
-    ["Anterior", "Posterior", "Total"]
+    ["Anterior", "Posterior", "Całość"]
 ):
     ax.hist(df[col], bins=30)
     ax.set_title(title)
-    ax.set_xlabel("objętość [mm3]")
+    ax.set_xlabel("objętość [mm³]")
     ax.set_ylabel("liczba przypadków")
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
 plt.tight_layout()
 plt.savefig(out_dir/"volume_distribution.png", dpi=150)
 plt.close()
