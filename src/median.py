@@ -1,17 +1,19 @@
-import os, glob
+import os
+from pathlib import Path
 import numpy as np
 import nibabel as nib
 
-folder = r"C:\Users\aurel\PycharmProjects\hippocampus-segmentation\data\Task04_Hippocampus\labelsTr"
-files = sorted(f for f in glob.glob(os.path.join(folder, "*.nii.gz"))
-               if not os.path.basename(f).startswith("._"))
+root = Path(__file__).resolve().parent.parent
+data = root / "data" / "Task04_Hippocampus"
+files = sorted(f for f in (data / "labelsTr").glob("*.nii.gz")
+               if not f.name.startswith("._"))
 print("plików:", len(files), flush=True)
 
 names, r = [], []
 for i, f in enumerate(files, 1):
-    m = np.asanyarray(nib.load(f).dataobj)
+    m = np.asanyarray(nib.load(str(f)).dataobj)
     a, p = int((m == 1).sum()), int((m == 2).sum())
-    names.append(os.path.basename(f))
+    names.append(f.name)
     r.append(a / p)
     if i % 20 == 0:
         print(i, flush=True)
